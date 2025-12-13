@@ -237,6 +237,43 @@ const Reveal = () => {
                                 <h4>💡 Sus deseos:</h4>
                                 <p style={{ fontSize: '0.95rem' }}>{match.wishlist || 'No puso nada... ¡Improvisa!'}</p>
                             </div>
+
+                            <div className="divider" style={{ margin: '1.5rem 0' }} />
+
+                            {/* NEW: Post-Draw Wishlist Edit */}
+                            <div style={{ textAlign: 'left', background: 'rgba(0,0,0,0.2)', padding: '1rem', borderRadius: '12px' }}>
+                                <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.4rem', display: 'block' }}>
+                                    ✏️ ¿Quieres actualizar TU wishlist?
+                                </label>
+                                <textarea
+                                    className="form-input"
+                                    rows={2}
+                                    value={wishlistEdit}
+                                    onChange={e => setWishlistEdit(e.target.value)}
+                                    placeholder="Actualiza tus deseos aquí..."
+                                    style={{ fontSize: '0.9rem' }}
+                                />
+                                <button
+                                    className="btn w-full mt-sm"
+                                    onClick={async () => {
+                                        setSaving(true);
+                                        await supabase.from('participants').update({ wishlist: wishlistEdit }).eq('id', currentUser.id);
+                                        setCurrentUser({ ...currentUser, wishlist: wishlistEdit });
+                                        setSaving(false);
+                                        alert('✅ Tu wishlist se actualizó correctamente. Tu Santa Secreto la verá al recargar.');
+                                    }}
+                                    disabled={saving}
+                                    style={{
+                                        padding: '0.5rem',
+                                        fontSize: '0.85rem',
+                                        background: 'rgba(255,255,255,0.1)',
+                                        border: '1px solid rgba(255,255,255,0.2)'
+                                    }}
+                                >
+                                    {saving ? 'Guardando...' : '💾 Actualizar Mi Lista'}
+                                </button>
+                            </div>
+
                             <button className="btn btn-ghost mt-lg w-full" onClick={logout}>Salir</button>
                         </>
                     )}

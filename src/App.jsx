@@ -1,27 +1,30 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Welcome from './components/Welcome';
-import AdminPanel from './components/AdminPanel';
-import Reveal from './components/Reveal';
-import EventPage from './components/EventPage';
-import Snowfall from './components/Snowfall';
-import Footer from './components/Footer';
-import './index.css';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { StoreProvider } from './store.jsx';
+import { Backdrop, DemoBar, ToastProvider } from './ui.jsx';
+import Home from './pages/Home.jsx';
+import Admin from './pages/Admin.jsx';
+import Fiesta from './pages/Fiesta.jsx';
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <Snowfall />
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <BrowserRouter>
+      <ToastProvider>
+        <Backdrop />
+        <DemoBar />
         <Routes>
-          <Route path="/" element={<Welcome />} />
-          <Route path="/evento" element={<EventPage />} />
-          <Route path="/admin" element={<AdminPanel />} />
-          <Route path="/reveal" element={<Reveal />} />
+          <Route
+            path="/"
+            element={
+              <StoreProvider>
+                <Home />
+              </StoreProvider>
+            }
+          />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/fiesta" element={<Fiesta />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <Footer />
-      </div>
-    </Router>
+      </ToastProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;
